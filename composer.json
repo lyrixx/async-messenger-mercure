@@ -23,7 +23,7 @@
         "symfony/form": "8.1.*",
         "symfony/framework-bundle": "8.1.*",
         "symfony/http-client": "8.1.*",
-        "symfony/intl": "8.1.*",
+        "symfony/intl": "8.2.*",
         "symfony/mailer": "8.1.*",
         "symfony/mercure-bundle": "^0.7",
         "symfony/mime": "8.1.*",
@@ -32,7 +32,7 @@
         "symfony/process": "8.1.*",
         "symfony/property-access": "8.1.*",
         "symfony/property-info": "8.1.*",
-        "symfony/runtime": "8.1.*",
+        "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.1.*",
         "symfony/serializer": "8.1.*",
         "symfony/stimulus-bundle": "^3.7.0",
@@ -42,11 +42,11 @@
         "symfony/uid": "8.1.*",
         "symfony/ux-turbo": "^3.7.0",
         "symfony/validator": "8.1.*",
-        "symfony/web-link": "8.1.*",
+        "symfony/web-link": "8.2.*",
         "symfony/yaml": "8.1.*",
         "twig/extra-bundle": "^2.12|^3.0",
         "twig/twig": "^2.12|^3.0",
-        "zenstruck/messenger-monitor-bundle": "^0.7"
+        "zenstruck/messenger-monitor-bundle": "^0.8"
     },
     "config": {
         "allow-plugins": {
@@ -103,7 +103,7 @@
     "require-dev": {
         "phpunit/phpunit": "^13.4.6",
         "symfony/browser-kit": "8.1.*",
-        "symfony/css-selector": "8.1.*",
+        "symfony/css-selector": "8.2.*",
         "symfony/debug-bundle": "8.1.*",
         "symfony/maker-bundle": "^1.0",
         "symfony/phpunit-bridge": "^8.1.10",
