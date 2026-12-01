@@ -9,3 +9,7 @@
 
 controllers:
     resource: routing.controllers
+
+app_home:
+    path: /
+    template: home.html.twig
