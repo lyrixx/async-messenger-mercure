@@ -74,12 +74,18 @@ final readonly class CsvImporter
             }
 
             [$gender, $firstName, $yearOfBirth, $count] = $data;
+            $gender = filter_var($gender, FILTER_VALIDATE_INT);
+            $count = filter_var($count, FILTER_VALIDATE_INT);
+
+            if (false === $gender || null === $firstName || '' === $firstName || false === $count) {
+                throw new \RuntimeException(\sprintf('Invalid CSV format on line %d.', $lineNumber));
+            }
 
             if ('XXXX' === $yearOfBirth) {
                 $yearOfBirth = null;
             }
 
-            $firstNameStat = new FirstNameStat((int) $gender, (string) $firstName, $yearOfBirth, (int) $count);
+            $firstNameStat = new FirstNameStat($gender, $firstName, $yearOfBirth, $count);
 
             $this->em->persist($firstNameStat);
 
