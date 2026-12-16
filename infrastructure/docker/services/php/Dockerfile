@@ -4,7 +4,7 @@
 # depend on the umask of the checkout (664 files with a 002 umask, 644 on the CI).
 # They are copied as late as possible, so that a cache miss only rebuilds cheap steps.
 
-FROM dunglas/frankenphp:1.13.5-php8.5.12 AS php-base
+FROM dunglas/frankenphp:1.14.1-php8.5.13 AS php-base
 
 RUN install-php-extensions \
         intl \
