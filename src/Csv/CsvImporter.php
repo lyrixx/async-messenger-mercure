@@ -52,8 +52,8 @@ final readonly class CsvImporter
         file_put_contents($tmpFile, $content);
 
         $csv = new \SplFileObject($tmpFile);
-        $csv->setFlags(\SplFileObject::READ_CSV | \SplFileObject::SKIP_EMPTY | \SplFileObject::DROP_NEW_LINE);
-        $csv->setCsvControl(';', escape: '\\');
+        // Not READ_CSV: the CSV methods of SplFileObject are deprecated since PHP 8.6
+        $csv->setFlags(\SplFileObject::READ_AHEAD | \SplFileObject::SKIP_EMPTY | \SplFileObject::DROP_NEW_LINE);
 
         $batchSize = 100;
         $lineCount = $this->countLines($tmpFile);
@@ -62,12 +62,14 @@ final readonly class CsvImporter
             $this->publishProgress($importId, 0, $lineCount);
         }
 
-        foreach ($csv as $lineNumber => $data) {
-            if (0 === $lineNumber || !$data) {
+        foreach ($csv as $lineNumber => $line) {
+            if (0 === $lineNumber || !\is_string($line) || '' === $line) {
                 continue;
             }
 
-            if (!\is_array($data) || 4 !== \count($data)) {
+            $data = str_getcsv($line, ';', '"', '\\');
+
+            if (4 !== \count($data)) {
                 throw new \RuntimeException(\sprintf('Invalid CSV format on line %d.', $lineNumber));
             }
 
@@ -77,7 +79,7 @@ final readonly class CsvImporter
                 $yearOfBirth = null;
             }
 
-            $firstNameStat = new FirstNameStat($gender, $firstName, $yearOfBirth, $count);
+            $firstNameStat = new FirstNameStat((int) $gender, (string) $firstName, $yearOfBirth, (int) $count);
 
             $this->em->persist($firstNameStat);
 
