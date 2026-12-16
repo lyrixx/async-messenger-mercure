@@ -4,13 +4,29 @@
 # depend on the umask of the checkout (664 files with a 002 umask, 644 on the CI).
 # They are copied as late as possible, so that a cache miss only rebuilds cheap steps.
 
-FROM dunglas/frankenphp:1.14.1-php8.5.13 AS php-base
+FROM dunglas/frankenphp:1.14.1-php8.6.0 AS php-base
 
+# mbstring is not built in the PHP 8.6 images anymore
 RUN install-php-extensions \
         intl \
+        mbstring \
         opcache \
-        pdo_pgsql \
-        uuid
+        pdo_pgsql
+
+# The PHP 8.6 images ship without PEAR, so install-php-extensions can't install
+# PECL extensions anymore: PIE does it
+# hadolint ignore=SC2086
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        $PHPIZE_DEPS \
+        unzip \
+        uuid-dev \
+    && curl -sSLf -o /usr/local/bin/pie https://github.com/php/pie/releases/download/1.6.4/pie.phar \
+    && chmod +x /usr/local/bin/pie \
+    && pie install --no-interaction "pecl/uuid:^1.3" \
+    && apt-get purge -y --auto-remove $PHPIZE_DEPS unzip uuid-dev \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/* /usr/local/bin/pie "$XDG_CONFIG_HOME/pie"
 
 ENV HOME=/home/app
 
