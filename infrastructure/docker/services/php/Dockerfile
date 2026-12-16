@@ -1,5 +1,9 @@
 # hadolint global ignore=DL3008
 
+# The build cache depends on the permissions of the build context files, which
+# depend on the umask of the checkout (664 files with a 002 umask, 644 on the CI).
+# They are copied as late as possible, so that a cache miss only rebuilds cheap steps.
+
 FROM dunglas/frankenphp:1.13.5-php8.5.12 AS php-base
 
 RUN install-php-extensions \
@@ -7,8 +11,6 @@ RUN install-php-extensions \
         opcache \
         pdo_pgsql \
         uuid
-
-COPY ./base/php.ini $PHP_INI_DIR/conf.d/app-base.ini
 
 ENV HOME=/home/app
 
@@ -20,6 +22,7 @@ RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp && \
     chmod -R 777 /data /config
 
 COPY ./frontend/etc/. /etc/
+COPY ./base/php.ini $PHP_INI_DIR/conf.d/app-base.ini
 COPY ./frontend/php.ini $PHP_INI_DIR/conf.d/app-frontend.ini
 
 CMD [ "frankenphp", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
@@ -30,6 +33,8 @@ FROM php-base AS worker
 
 # Remove caddy healthcheck inherited from frankenphp image
 HEALTHCHECK NONE
+
+COPY ./base/php.ini $PHP_INI_DIR/conf.d/app-base.ini
 
 FROM php-base AS builder
 
@@ -49,7 +54,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/*
 
 # Composer
-COPY --from=composer/composer:2.10.0 /usr/bin/composer /usr/bin/composer
+COPY --from=composer/composer:2.11.4 /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_MEMORY_LIMIT=-1
 
 ADD https://raw.githubusercontent.com/symfony/symfony/refs/heads/8.1/src/Symfony/Component/Console/Resources/completion.bash /tmp/completion.bash
@@ -66,8 +71,6 @@ RUN sed /tmp/completion.bash \
         -e "s/{{ VERSION }}/1/g"  \
         > /etc/bash_completion.d/console
 
-# Config
-COPY ./builder/php.ini $PHP_INI_DIR/conf.d/app-builder.ini
 RUN mkdir /var/log/php \
     && chmod 777 /var/log/php
 
@@ -89,3 +92,7 @@ RUN cat >> /etc/bash.bashrc <<'EOF'
 
 PS1='\[\e[01;33m\]$([ "$EUID" = 0 ] && echo root || echo builder) \[\e[00;32m\]\w\[\e[0m\] '
 EOF
+
+# Config
+COPY ./base/php.ini $PHP_INI_DIR/conf.d/app-base.ini
+COPY ./builder/php.ini $PHP_INI_DIR/conf.d/app-builder.ini
