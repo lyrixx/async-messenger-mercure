@@ -21,7 +21,6 @@ castor stop                                  # stop the stack
 castor logs [--service=service]              # logs (frontend, worker_messenger, postgres, ...)
 castor app:install                           # composer install + importmap:install + qa:install
 castor app:db:migrate                        # Doctrine migrations (alias: castor migrate)
-castor app:db:fixtures                       # fixtures (alias: castor fixtures)
 castor postgres                              # psql shell on the app database (alias: castor pg)
 castor postgres -- select 1 from foobar      # one-off command database query
 ```
