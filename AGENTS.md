@@ -54,7 +54,7 @@ Without option, the `default` context applies.
 - Symfony Messenger: `async` transport (Doctrine, `use_notify: true`), consumed by the
   `worker_messenger` container (`castor start-workers` / `castor stop-workers`)
 - Mercure is used to push live updates to the browser (e.g. async CSV import progress)
-- PostgreSQL 16: user/pass/db = `app`/`app`, DATABASE_URL already configured
+- PostgreSQL 18: user/pass/db = `app`/`app`, DATABASE_URL already configured
 - Traefik router, HTTPS on `<root_domain>` (see `castor.php`)
 - AssetMapper/importmap only, no Node/yarn tooling in this project
 

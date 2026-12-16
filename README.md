@@ -64,7 +64,7 @@ may need to use `castor completion > /to/somewhere`.
 The Docker infrastructure provides a web stack with:
  - FrankenPHP (service `frontend`), embedding the Mercure hub
  - A Messenger consumer (`worker_messenger`) processing the async queue
- - PostgreSQL 16
+ - PostgreSQL 18
  - Traefik, terminating HTTPS
  - A `builder` container with Composer and the PHP tooling (no Node/Yarn — assets
    are handled by Symfony AssetMapper)
