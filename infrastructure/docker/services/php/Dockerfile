@@ -4,7 +4,7 @@
 # depend on the umask of the checkout (664 files with a 002 umask, 644 on the CI).
 # They are copied as late as possible, so that a cache miss only rebuilds cheap steps.
 
-FROM dunglas/frankenphp:1.14.1-php8.6.0 AS php-base
+FROM dunglas/frankenphp:1.14.2-php8.6.1 AS php-base
 
 # mbstring is not built in the PHP 8.6 images anymore
 RUN install-php-extensions \
