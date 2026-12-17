@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 messenger:
     failure_transport: failed
 
@@ -11,7 +12,9 @@ messenger:
             retry_strategy:
                 max_retries: 3
                 multiplier: 2
-        failed: 'doctrine://default?queue_name=failed'
+        failed:
+            dsn: 'doctrine://default?queue_name=failed'
+            sign: true
         sync: 'sync://'
 
     default_bus: messenger.bus.default

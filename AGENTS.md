@@ -21,7 +21,6 @@ castor stop                                  # stop the stack
 castor logs [--service=service]              # logs (frontend, worker_messenger, postgres, ...)
 castor app:install                           # composer install + importmap:install + qa:install
 castor app:db:migrate                        # Doctrine migrations (alias: castor migrate)
-castor app:db:fixtures                       # fixtures (alias: castor fixtures)
 castor postgres                              # psql shell on the app database (alias: castor pg)
 castor postgres -- select 1 from foobar      # one-off command database query
 ```
@@ -54,7 +53,7 @@ Without option, the `default` context applies.
 - Symfony Messenger: `async` transport (Doctrine, `use_notify: true`), consumed by the
   `worker_messenger` container (`castor start-workers` / `castor stop-workers`)
 - Mercure is used to push live updates to the browser (e.g. async CSV import progress)
-- PostgreSQL 16: user/pass/db = `app`/`app`, DATABASE_URL already configured
+- PostgreSQL 18: user/pass/db = `app`/`app`, DATABASE_URL already configured
 - Traefik router, HTTPS on `<root_domain>` (see `castor.php`)
 - AssetMapper/importmap only, no Node/yarn tooling in this project
 
@@ -65,7 +64,7 @@ Tools run inside the builder.
 ```bash
 castor qa                                    # everything: cs + phpstan + twig-cs + phpunit
 castor qa:cs [--dry-run]                     # PHP-CS-Fixer (.php-cs-fixer.php)
-castor qa:phpstan [-b]                       # PHPStan level 8 (phpstan.neon)
+castor qa:phpstan [-b] [--fix]               # PHPStan level 8 (phpstan.neon)
 castor qa:twig-cs                            # Twig-CS-Fixer
 castor qa:phpunit                            # PHPUnit
 ```

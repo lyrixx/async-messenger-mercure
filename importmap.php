@@ -20,17 +20,18 @@
  *     package_specifier?: string, // Remote "package-name/path" specifier, defaults to the import name
  *     type?: 'js'|'css'|'json',
  *     entrypoint?: bool,
+ *     esm?: bool,                 // Whether jsDelivr's ESM build is used, defaults to true
  * }>
  */
 return [
-    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
-    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    '@fontsource-variable/figtree/index.css' => ['version' => '5.3.1', 'type' => 'css'],
+    '@fontsource/ibm-plex-mono/400.css' => ['version' => '5.3.2', 'type' => 'css'],
+    '@fontsource/ibm-plex-mono/500.css' => ['version' => '5.3.2', 'type' => 'css'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
     '@hotwired/turbo' => ['version' => '8.0.23'],
-    'bootstrap' => ['version' => '5.3.8'],
     '@popperjs/core' => ['version' => '2.11.8'],
-    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.8', 'type' => 'css'],
-    '@fontsource-variable/figtree/index.css' => ['version' => '5.3.0', 'type' => 'css'],
-    '@fontsource/ibm-plex-mono/400.css' => ['version' => '5.3.0', 'type' => 'css'],
-    '@fontsource/ibm-plex-mono/500.css' => ['version' => '5.3.0', 'type' => 'css'],
+    '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
+    'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'bootstrap' => ['version' => '5.3.9'],
+    'bootstrap/dist/css/bootstrap.min.css' => ['version' => '5.3.9', 'type' => 'css'],
 ];
